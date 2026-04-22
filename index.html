@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevStack | Interactive Slider</title>
+    <style>
+        :root {
+            --primary: #64ffda; /* Modern Dev Teal */
+            --bg-dark: #0a192f;
+            --glass: rgba(10, 25, 47, 0.7);
+            --transition: 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Fira Code', monospace, sans-serif; }
+
+        body {
+            background: var(--bg-dark);
+            color: #ccd6f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .slider-wrap {
+            position: relative;
+            width: 95%;
+            max-width: 1200px;
+            height: 650px;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        /* Progress Line */
+        .timer-line {
+            position: absolute;
+            top: 0; left: 0;
+            height: 3px;
+            background: var(--primary);
+            z-index: 30;
+            width: 0%;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            padding: 60px;
+        }
+
+        .slide.active { opacity: 1; }
+
+        .slide img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.4) grayscale(20%);
+            z-index: -1;
+        }
+
+        /* Animated Content */
+        .content {
+            max-width: 550px;
+            z-index: 10;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: 0.6s ease 0.3s;
+        }
+
+        .slide.active .content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .badge {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .content h2 {
+            font-size: 3.5rem;
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .content p {
+            font-size: 1.1rem;
+            color: #8892b0;
+            margin-bottom: 30px;
+        }
+
+        /* Navigation */
+        .controls {
+            position: absolute;
+            bottom: 40px;
+            left: 60px;
+            display: flex;
+            gap: 20px;
+            z-index: 20;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(100, 255, 218, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Thumbnail Grid */
+        .thumb-strip {
+            position: absolute;
+            bottom: 40px;
+            right: 60px;
+            display: flex;
+            gap: 12px;
+            z-index: 20;
+        }
+
+        .thumb {
+            width: 60px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            opacity: 0.3;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .thumb.active {
+            opacity: 1;
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .content h2 { font-size: 2.2rem; }
+            .thumb-strip { display: none; }
+            .slide { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="slider-wrap">
+    <div class="timer-line"></div>
+
+    <div class="slides-container">
+        <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072" alt="Frontend">
+            <div class="content">
+                <span class="badge">01. Architecture</span>
+                <h2>Frontend Mastery</h2>
+                <p>Crafting high-performance user interfaces with React, Vue, and modern CSS frameworks.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070" alt="Backend">
+            <div class="content">
+                <span class="badge">02. Engineering</span>
+                <h2>Scalable Systems</h2>
+                <p>Building robust server-side logic and API infrastructures that power the modern web.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=2070" alt="UI/UX">
+            <div class="content">
+                <span class="badge">03. Design</span>
+                <h2>Human-Centric UI</h2>
+                <p>Bridging the gap between aesthetic beauty and functional usability through design thinking.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070" alt="Code">
+            <div class="content">
+                <span class="badge">04. Innovation</span>
+                <h2>Clean Code</h2>
+                <p>Writing maintainable, efficient, and testable code for the next generation of software.</p>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=2064" alt="Cloud">
+            <div class="content">
+                <span class="badge">05. Deployment</span>
+                <h2>Cloud Velocity</h2>
+                <p>Automating CI/CD pipelines and deploying applications to the global edge network.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="nav-btn" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="nav-btn" onclick="changeSlide(1)">&#10095;</button>
+    </div>
+
+    <div class="thumb-strip" id="thumbStrip">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=150" class="thumb active" onclick="jumpTo(0)">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=150" class="thumb" onclick="jumpTo(1)">
+        <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=150" class="thumb" onclick="jumpTo(2)">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=150" class="thumb" onclick="jumpTo(3)">
+        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=150" class="thumb" onclick="jumpTo(4)">
+    </div>
+</div>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    const thumbs = document.querySelectorAll('.thumb');
+    const timerLine = document.querySelector('.timer-line');
+    
+    let currentIndex = 0;
+    const holdTime = 5000;
+    let autoTimer;
+
+    function initSlider() {
+        resetTimer();
+        startProgress();
+    }
+
+    function updateDisplay() {
+        slides.forEach(s => s.classList.remove('active'));
+        thumbs.forEach(t => t.classList.remove('active'));
+        
+        slides[currentIndex].classList.add('active');
+        thumbs[currentIndex].classList.add('active');
+        
+        startProgress();
+    }
+
+    function changeSlide(direction) {
+        currentIndex = (currentIndex + direction + slides.length) % slides.length;
+        updateDisplay();
+        resetTimer();
+    }
+
+    function jumpTo(index) {
+        currentIndex = index;
+        updateDisplay();
+        resetTimer();
+    }
+
+    function startProgress() {
+        timerLine.style.transition = 'none';
+        timerLine.style.width = '0%';
+        setTimeout(() => {
+            timerLine.style.transition = `width ${holdTime}ms linear`;
+            timerLine.style.width = '100%';
+        }, 50);
+    }
+
+    function resetTimer() {
+        clearInterval(autoTimer);
+        autoTimer = setInterval(() => changeSlide(1), holdTime);
+    }
+
+    // Run
+    initSlider();
+</script>
+
+</body>
+</html>
